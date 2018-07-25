@@ -1,3 +1,3 @@
 目录
 
-* [Android]{Android/Logger}
+* [Android]{https://github.com/Xinrea/Learn/wiki/Android-Logger}
