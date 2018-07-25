@@ -2,7 +2,11 @@
 
 `简介`：轻量级的日志系统，以驱动的形式实现在内核中，提供了Java和C/C++接口。
 
-`位置`：`kernel/common/drivers/staging/android/logger.h`&`kernel/common/drivers/staging/android/logger.c`
+`位置`：
+
+`kernel/common/drivers/staging/android/logger.h`
+
+`kernel/common/drivers/staging/android/logger.c`
 
 ## 数据结构
 
