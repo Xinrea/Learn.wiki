@@ -1,4 +1,4 @@
-# Android日志系统驱动程序Logger (Removed in Android Lollipop)
+(Removed in Android Lollipop)
 
 `简介`：轻量级的日志系统，以驱动的形式实现在内核中，提供了Java和C/C++接口。
 
