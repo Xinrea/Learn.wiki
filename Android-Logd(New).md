@@ -28,7 +28,7 @@ class __attribute__((packed)) LogBufferElement {
 
     static atomic_int_fast64_t sequence;
 ```
-同Logger驱动模块类似，每条Entry保存了`uid`、`pid`、`tid`，以及日志时间`mRealTime`，日志内容保存在`mMsg`，长度保存在`mMsgLen`，还为每条日志生成了一个标示ID，保存在`mLogId`中。
+同Logger驱动模块类似，每条Entry保存了`uid`、`pid`、`tid`，以及日志时间`mRealTime`，日志内容保存在`mMsg`，长度保存在`mMsgLen`，还为每条日志生成了一个标识ID，保存在`mLogId`中，表示权限等级。
 
 ```cpp
 static atomic_int_fast64_t sequence;
@@ -100,3 +100,26 @@ log_time LogBufferElement::flushTo(SocketClient* reader, LogBuffer* parent,
     return retval;
 }
 ```
+日志记录结构定义在`platform/system/liblog/include/log/log_read.h`：
+```cpp
+/*
+ * The userspace structure for version 4 of the logger_entry ABI.
+ */
+#ifndef __struct_logger_entry_v4_defined
+#define __struct_logger_entry_v4_defined
+struct logger_entry_v4 {
+  uint16_t len;      /* length of the payload */
+  uint16_t hdr_size; /* sizeof(struct logger_entry_v4) */
+  int32_t pid;       /* generating process's pid */
+  uint32_t tid;      /* generating process's tid */
+  uint32_t sec;      /* seconds since Epoch */
+  uint32_t nsec;     /* nanoseconds */
+  uint32_t lid;      /* log id of the payload, bottom 4 bits currently */
+  uint32_t uid;      /* generating process's uid */
+#ifndef __cplusplus
+  char msg[0]; /* the entry's payload */
+#endif
+};
+#endif
+```
+`flushTo()`中根据`privileged`来确定是否记录uid
