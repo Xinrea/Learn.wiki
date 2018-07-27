@@ -4,3 +4,4 @@
 * [C++](Cpp)
 * [基础知识](Base)
 * [shell](Shell)
+* [论文](paper)
