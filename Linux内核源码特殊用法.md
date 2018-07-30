@@ -21,6 +21,8 @@ struct __attribute__((aligned(4)) sample_struct {
 * used：与上相反
 * alias：别名（针对函数）
 
+* deprecated：表示弃用，会使编译器产生warning信息
+
 指定以上属性，可以方便编译器对其进行优化
 
 ## 关键字替代
