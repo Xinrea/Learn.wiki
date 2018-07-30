@@ -1,3 +1,4 @@
+> 以下方法均为GCC扩展方法
 ### E1 默认
 ```cpp
 struct test {
@@ -19,6 +20,8 @@ test2 t2;
 `sizeof(t2) = 5`
 
 省略`aligned(X)`时，相当于默认X=1
+
+其中`packed`指结构体内部成员按照使结构体空间最小的方式排列
 
 ### E3 \#pragma pack(push,X)
 ```cpp
