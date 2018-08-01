@@ -21,7 +21,9 @@ test2 t2;
 
 省略`aligned(X)`时，相当于默认X=1
 
-其中`packed`指结构体内部成员按照使结构体空间最小的方式排列
+其中`packed`指结构体内部成员间取消padding，紧凑排列。
+
+`aligned`指结构体最终大小应为X的整数倍。**注意，未设置`packed`时，X的值只会在大于等于结构体中最大的成员大小时生效**
 
 ### E3 \#pragma pack(push,X)
 ```cpp
@@ -37,3 +39,30 @@ test3 t3;
 
 省略`X`时，`pack(push)`操作无效
 
+下面提供关于`packed`和`aligned`的测试数据：
+
+### 第一组
+```c
+struct st {
+  char a;
+  int b;
+  char c;
+};
+```
+Aligned | 1 | 2 | 4 | 8 |
+:------:|:-:|:-:|:-:|:-:|
+Packed  | 6 | 6 | 8 | 8 |
+Unpacked| 12 | 12 | 12 | 16 |
+
+### 第二组
+```c
+struct st {
+  char a;
+  double b;
+  char c;
+};
+```
+Aligned | 1 | 2 | 4 | 8 | 16 |
+:------:|:-:|:-:|:-:|:-:|:--:|
+Packed  | 10 | 10 | 12 | 16 | 16 |
+Unpacked| 24 | 24 | 24 | 24 | 32 |
