@@ -7,3 +7,4 @@
 * [shell](Shell)
 * [论文](paper)
 * [Linux](linux)
+* [图形学](图形学)
